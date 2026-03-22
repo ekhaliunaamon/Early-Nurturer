@@ -344,7 +344,7 @@ export const generateWeekPlan = (weekNumber: number): WeekPlan => {
     weekRange: `${formatDate(startDate)} - ${formatDate(endDate)}`,
     theme: themeDetail.name,
     themeEmoji: themeDetail.emoji,
-    domains: ["Fine Motor", "Language", "Sensory"],
+    domains: ["Fine Motor"],
     objectives: [
       { domain: "Fine Motor", goal: "Practice pincer grasp through themed activities" },
       { domain: "Language", goal: "Introduce vocabulary related to " + themeDetail.name.toLowerCase() },

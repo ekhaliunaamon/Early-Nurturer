@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Download, ExternalLink, Loader2, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { WeekPlan } from "../../utils/mockData";
-import { downloadMaterial, MaterialType } from "../../utils/api";
 import { CurriculumPDFDownload } from "../CurriculumPDFDownload";
 
 interface MaterialsTabProps {
@@ -9,33 +8,26 @@ interface MaterialsTabProps {
   planId?: string;
 }
 
-export function MaterialsTab({ week, planId }: MaterialsTabProps) {
+export function MaterialsTab({ week }: MaterialsTabProps) {
   const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set());
-  const [loadingMaterial, setLoadingMaterial] = useState<MaterialType | null>(null);
-  const [materialError, setMaterialError] = useState<string | null>(null);
-  const [generatedUrls, setGeneratedUrls] = useState<Partial<Record<MaterialType, string>>>({});
 
-  // Printable materials that map to backend generators
-  const printableMaterials: { type: MaterialType; name: string; subtitle: string }[] = [
+  // Printable materials
+  const printableMaterials: { name: string; subtitle: string }[] = [
     {
-      type: "alphabet",
       name: `Letter flashcard: ${week.circleTime.letter}`,
       subtitle: week.circleTime.letterWord
         ? `${week.circleTime.letter.toUpperCase()} is for ${week.circleTime.letterWord}`
         : "Full-page printable",
     },
     {
-      type: "color",
       name: `Color samples: ${week.circleTime.color}`,
       subtitle: "Full-page printable",
     },
     {
-      type: "shape",
       name: `Shape blocks: ${week.circleTime.shape}`,
       subtitle: "Full-page printable",
     },
     {
-      type: "number",
       name: `Counting objects (1-${week.circleTime.countingTo})`,
       subtitle: week.circleTime.countingObject
         ? `${week.circleTime.countingTo} ${week.circleTime.countingObject}`
@@ -64,29 +56,6 @@ export function MaterialsTab({ week, planId }: MaterialsTabProps) {
     setCheckedItems(newChecked);
   };
 
-  const handleDownloadMaterial = async (type: MaterialType) => {
-    if (!planId) return;
-
-    // If already generated, just open it directly
-    const cached = generatedUrls[type];
-    if (cached) {
-      window.open(cached, "_blank");
-      return;
-    }
-
-    setLoadingMaterial(type);
-    setMaterialError(null);
-    try {
-      const url = await downloadMaterial(planId, type);
-      setGeneratedUrls((prev) => ({ ...prev, [type]: url }));
-      window.open(url, "_blank");
-    } catch (err: any) {
-      setMaterialError(err.message ?? "Download failed");
-    } finally {
-      setLoadingMaterial(null);
-    }
-  };
-
   return (
     <div className="space-y-6">
       {/* Curriculum PDF Download Section */}
@@ -102,23 +71,16 @@ export function MaterialsTab({ week, planId }: MaterialsTabProps) {
         </div>
       </div>
 
-      {/* Error Banner */}
-      {materialError && (
-        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
-          {materialError}
-        </div>
-      )}
-
       {/* Materials Grid */}
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Circle Time Materials */}
         <div className="bg-white rounded-2xl shadow-sm border border-border p-6">
           <h2 className="text-lg font-medium text-foreground mb-4">Circle Time Materials</h2>
           <div className="space-y-2">
-            {/* Printable materials with download buttons */}
+            {/* Printable materials */}
             {printableMaterials.map((mat) => (
-              <div key={mat.type} className="border border-border/50 rounded-xl overflow-hidden">
-                <div className="flex items-center gap-3 p-3">
+              <div key={mat.name} className="border border-border/50 rounded-xl overflow-hidden">
+                <label className="flex items-center gap-3 p-3 hover:bg-muted/10 cursor-pointer transition-colors">
                   <input
                     type="checkbox"
                     checked={checkedItems.has(mat.name)}
@@ -129,30 +91,11 @@ export function MaterialsTab({ week, planId }: MaterialsTabProps) {
                     <span className="text-sm text-foreground">{mat.name}</span>
                     <p className="text-xs text-muted-foreground mt-0.5">{mat.subtitle}</p>
                   </div>
-                  <button
-                    onClick={() => handleDownloadMaterial(mat.type)}
-                    disabled={!planId || loadingMaterial !== null}
-                    className="flex-shrink-0 inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg font-medium text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ backgroundColor: 'var(--theme-primary)' }}
-                  >
-                    {loadingMaterial === mat.type ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        Generating…
-                      </>
-                    ) : generatedUrls[mat.type] ? (
-                      <>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        Open
-                      </>
-                    ) : (
-                      <>
-                        <Download className="w-3.5 h-3.5" />
-                        Preview
-                      </>
-                    )}
-                  </button>
-                </div>
+                  <span className="text-xs text-muted-foreground flex items-center gap-1">
+                    <FileText className="w-3.5 h-3.5" />
+                    Coming soon
+                  </span>
+                </label>
               </div>
             ))}
 

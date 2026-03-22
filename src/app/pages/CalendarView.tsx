@@ -194,8 +194,7 @@ export default function CalendarView() {
     setDeleteError(null);
     try {
       await deletePlan(confirmDelete.id);
-      const fresh = await fetchAllPlans();
-      setAllPlans(fresh);
+      setAllPlans(allPlans.filter(p => p.id !== confirmDelete.id));
       setConfirmDelete(null);
     } catch (err) {
       setDeleteError(err instanceof Error ? err.message : "Delete failed");
