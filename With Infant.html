@@ -1,0 +1,469 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.app{font-family:var(--font-sans);background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);overflow:hidden;}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:12px 18px 0;}
+.toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.room-row{display:flex;align-items:center;gap:8px;}
+.room-ic{width:30px;height:30px;background:#E1F5EE;border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.rn{font-size:15px;font-weight:500;color:var(--color-text-primary);}
+.rs{font-size:12px;color:var(--color-text-secondary);}
+.ai-btn{background:#1D9E75;color:#fff;border:none;border-radius:20px;padding:5px 13px;font-size:12px;font-weight:500;cursor:pointer;}
+.age-toggle{display:flex;background:var(--color-background-secondary);border-radius:20px;padding:2px;width:fit-content;margin-bottom:10px;}
+.at{padding:5px 14px;font-size:12px;font-weight:500;border-radius:20px;cursor:pointer;color:var(--color-text-secondary);}
+.at.ion{background:#1D9E75;color:#fff;}
+.at.ton{background:#7F77DD;color:#fff;}
+.nav{display:flex;overflow-x:auto;}
+.nt{padding:7px 11px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt.active{color:var(--color-text-primary);font-weight:500;border-bottom-color:var(--color-text-primary);}
+.tab{display:none;padding:16px 18px 22px;}
+.tab.active{display:block;}
+.sec{font-size:10px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.sec.mt{margin-top:16px;}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px 14px;margin-bottom:8px;}
+.chip{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;}
+.ci{background:#E1F5EE;color:#085041;}
+.ct{background:#EEEDFE;color:#3C3489;}
+.cs{background:#FAEEDA;color:#633806;}
+.cn{background:#F1EFE8;color:#5F5E5A;}
+
+/* overview */
+.ov2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px;}
+.ovc{border-radius:var(--border-radius-lg);padding:12px 14px;}
+.ovl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+.ovt{font-size:14px;font-weight:500;margin-bottom:2px;}
+.ovs{font-size:11px;line-height:1.4;}
+.dp{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
+.sbar{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:9px 12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px;}
+.sbl{font-size:10px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+
+/* schedule */
+.sg{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.sgh{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary);}
+.sghc{padding:7px 10px;font-size:11px;font-weight:500;}
+.sghc.ih{color:#0F6E56;border-left:0.5px solid var(--color-border-tertiary);border-right:0.5px solid var(--color-border-tertiary);}
+.sghc.th{color:#534AB7;}
+.sgr{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);border-top:0.5px solid var(--color-border-tertiary);}
+.sgt{padding:8px 7px;font-size:10px;color:var(--color-text-tertiary);font-weight:500;border-right:0.5px solid var(--color-border-tertiary);display:flex;align-items:flex-start;padding-top:10px;}
+.sgci{padding:8px 10px;border-right:0.5px solid var(--color-border-tertiary);}
+.sgct{padding:8px 10px;}
+.sgci.hi{background:#f4fbf8;}
+.sgct.ht{background:#f5f4fe;}
+.sgn{font-size:12px;font-weight:500;line-height:1.3;}
+.sgs{font-size:10px;color:var(--color-text-secondary);margin-top:1px;}
+.ni{color:#085041;} .nt2{color:#3C3489;}
+
+/* circle */
+.ds{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:8px;}
+.dsh{display:flex;align-items:center;gap:9px;padding:10px 13px;cursor:pointer;background:var(--color-background-primary);}
+.dsic{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dsn{font-size:13px;font-weight:500;color:var(--color-text-primary);flex:1;}
+.dsb{border-top:0.5px solid var(--color-border-tertiary);display:none;}
+.dsb.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.dsc{padding:10px 13px;}
+.dsc:first-child{border-right:0.5px solid var(--color-border-tertiary);}
+.dcl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;}
+.dca{font-size:11px;color:var(--color-text-secondary);padding:3px 0;display:flex;align-items:baseline;gap:5px;line-height:1.4;}
+.dd{width:4px;height:4px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.chv{font-size:10px;color:var(--color-text-secondary);transition:transform .2s;}
+.chv.open{transform:rotate(180deg);}
+
+/* activities */
+.dts{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;}
+.dt{padding:5px 13px;font-size:12px;font-weight:500;border:0.5px solid var(--color-border-tertiary);border-radius:20px;cursor:pointer;color:var(--color-text-secondary);background:var(--color-background-primary);}
+.dt.ai{background:#1D9E75;color:#fff;border-color:#1D9E75;}
+.dt.at2{background:#7F77DD;color:#fff;border-color:#7F77DD;}
+.ac{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:7px;}
+.ac.mi{border-width:1.5px;border-color:#5DCAA5;}
+.ac.mt3{border-width:1.5px;border-color:#AFA9EC;}
+.acin{display:flex;}
+.acv{width:86px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:8px;}
+.acb{flex:1;padding:10px 12px;border-left:0.5px solid var(--color-border-tertiary);}
+.acb.mbi{background:#f4fbf8;border-left-color:#9FE1CB;}
+.acb.mbt{background:#f5f4fe;border-left-color:#AFA9EC;}
+.acl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.act2{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;}
+.acd{font-size:11px;color:var(--color-text-secondary);line-height:1.4;}
+.atg{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px;margin-top:4px;}
+
+/* materials */
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:4px;}
+.pc{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px;text-align:center;background:var(--color-background-primary);}
+.pc.pi{border-color:#9FE1CB;}
+.pc.pt{border-color:#AFA9EC;}
+.pic{width:28px;height:28px;margin:0 auto 4px;border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.pn{font-size:11px;font-weight:500;color:var(--color-text-primary);}
+.ps{font-size:10px;color:var(--color-text-secondary);margin-bottom:5px;}
+.pb{width:100%;padding:3px 0;font-size:10px;font-weight:500;border:0.5px solid var(--color-border-secondary);border-radius:5px;background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;}
+.pb.pbi{background:#E1F5EE;color:#085041;border-color:#9FE1CB;}
+.pb.pbt{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC;}
+
+/* newsletter */
+.nlc{border-radius:var(--border-radius-lg);padding:13px 15px;margin-bottom:8px;}
+.nlt{font-size:10px;font-weight:500;padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:6px;}
+.nlh{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;}
+.nlb{font-size:12px;color:var(--color-text-secondary);line-height:1.6;}
+.nlb strong{font-weight:500;color:var(--color-text-primary);}
+.nltip{margin-top:8px;padding:8px 10px;border-radius:6px;font-size:11px;font-weight:500;}
+
+/* docs */
+.df{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;}
+.dfs{border-bottom:0.5px solid var(--color-border-tertiary);padding:11px 14px;}
+.dfs:last-child{border-bottom:none;}
+.dfs.msi{border-left:3px solid #1D9E75;background:#f4fbf8;}
+.dfs.mst{border-left:3px solid #7F77DD;background:#f5f4fe;}
+.dfsl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;}
+.dfst{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px;}
+.dfsh{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;}
+.dchs{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;}
+.dch{font-size:10px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);cursor:pointer;color:var(--color-text-secondary);background:var(--color-background-primary);}
+.dch.si{background:#E1F5EE;border-color:#9FE1CB;color:#085041;}
+.dch.st{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489;}
+.stars{display:flex;gap:4px;margin-top:4px;}
+.star{font-size:18px;cursor:pointer;color:#D3D1C7;}
+.star.on{color:#EF9F27;}
+.save-btn{width:100%;padding:9px;font-size:13px;font-weight:500;border:none;border-radius:var(--border-radius-md);cursor:pointer;margin-top:12px;}
+.save-btn.si{background:#1D9E75;color:#fff;}
+.save-btn.st{background:#7F77DD;color:#fff;}
+.docmeta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px;}
+.dmi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px;}
+.dmil{font-size:10px;color:var(--color-text-secondary);margin-bottom:2px;}
+.dmiv{font-size:12px;font-weight:500;color:var(--color-text-primary);}
+textarea{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:6px;padding:7px 9px;font-size:11px;font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-primary);resize:none;margin-top:4px;}
+</style>
+
+<div class="app">
+<div class="topbar">
+  <div class="toprow">
+    <div class="room-row">
+      <span style="font-size:14px;color:var(--color-text-secondary);margin-right:2px;">←</span>
+      <div class="room-ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2C6 2 4 3.5 4 6c0 3 4 8 4 8s4-5 4-8c0-2.5-2-4-4-4z" fill="#1D9E75"/></svg></div>
+      <div><div class="rn">Gentle Rain</div><div class="rs">Week 1 · 2/23–2/27</div></div>
+    </div>
+    <button class="ai-btn">AI Assistant</button>
+  </div>
+  <div class="age-toggle">
+    <div class="at ion" id="togi" onclick="setAge('i')">Infants 0–12m</div>
+    <div class="at" id="togt" onclick="setAge('t')">Toddlers 1–3y</div>
+  </div>
+  <div class="nav">
+    <div class="nt active" onclick="setTab('ov',this)">Overview</div>
+    <div class="nt" onclick="setTab('sch',this)">Daily Schedule</div>
+    <div class="nt" onclick="setTab('ct',this)">Circle Time</div>
+    <div class="nt" onclick="setTab('act',this)">Activities</div>
+    <div class="nt" onclick="setTab('mat',this)">Materials</div>
+    <div class="nt" onclick="setTab('nl',this)">Newsletter</div>
+    <div class="nt" onclick="setTab('doc',this)">Documentation</div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="tab active" id="tab-ov">
+  <div class="sbar">
+    <span class="sbl">Shared domains</span>
+    <span class="chip" style="background:#f0f9f5;border:1.5px solid #9FE1CB;color:#085041;">Motor</span>
+    <span class="chip" style="background:#f0f9f5;border:1.5px solid #9FE1CB;color:#085041;">Cognitive</span>
+    <span class="chip" style="background:#f0f9f5;border:1.5px solid #9FE1CB;color:#085041;">Social-emotional</span>
+    <span class="chip" style="background:#f0f9f5;border:1.5px solid #9FE1CB;color:#085041;">Language</span>
+    <span style="width:1px;height:12px;background:var(--color-border-tertiary);"></span>
+    <span class="chip ci" style="border:1.5px solid #1D9E75;">Sensory (infant only)</span>
+    <span class="chip ct" style="border:1.5px solid #7F77DD;">Independence (toddler only)</span>
+  </div>
+  <div class="ov2">
+    <div class="ovc" style="background:#f4fbf8;border:0.5px solid #9FE1CB;border-radius:var(--border-radius-lg);">
+      <div class="ovl" style="color:#0F6E56;">Infants · developmental focus</div>
+      <div class="ovt" style="color:#085041;">Sensory exploration</div>
+      <div class="ovs" style="color:#0F6E56;">Visual tracking · 1 focus · 5 day variations</div>
+      <div class="dp"><span class="chip ci">Sensory exploration</span><span class="chip cn">Motor dev.</span></div>
+    </div>
+    <div class="ovc" style="background:#f5f4fe;border:0.5px solid #AFA9EC;border-radius:var(--border-radius-lg);">
+      <div class="ovl" style="color:#534AB7;">Toddlers · developmental domains</div>
+      <div class="ovt" style="color:#3C3489;">Language + Social-emotional</div>
+      <div class="ovs" style="color:#534AB7;">2 active domains · multiple activities</div>
+      <div class="dp"><span class="chip ct">Language dev.</span><span class="chip ct">Social-emotional</span></div>
+    </div>
+  </div>
+  <div class="sbar" style="background:#f9f6ee;border:0.5px solid #D3D1C7;">
+    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5L11 6.5M7.5 3L11 6.5L7.5 10" stroke="#BA7517" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span style="font-size:11px;color:#633806;">This week's language overlap —</span>
+    <span class="chip ci">Infants: hear rain sounds</span>
+    <span class="chip ct">Toddlers: say "rain", spell R</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;">
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;"><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px;">Theme</div><div style="font-size:14px;font-weight:500;color:var(--color-text-primary);">Gentle Rain</div></div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;"><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px;">Circle time</div><div style="font-size:14px;font-weight:500;color:var(--color-text-primary);">8:45 – 10:00</div></div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;"><div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:2px;">Week</div><div style="font-size:14px;font-weight:500;color:var(--color-text-primary);">1 of 12</div></div>
+  </div>
+</div>
+
+<!-- DAILY SCHEDULE -->
+<div class="tab" id="tab-sch">
+  <div id="sch-both">
+    <div class="sg">
+      <div class="sgh">
+        <div class="sghc" style="border-right:0.5px solid var(--color-border-tertiary);color:var(--color-text-tertiary);">Time</div>
+        <div class="sghc ih">Infants · developmental focus</div>
+        <div class="sghc th">Toddlers · developmental domains</div>
+      </div>
+      <div class="sgr"><div class="sgt">8:45</div><div class="sgci"><div class="sgn ni">Greeting + eye contact</div><div class="sgs">Hold, rock, smile · same every day</div></div><div class="sgct"><div class="sgn nt2">Greeting Song — Hello Rain Drops</div><div class="sgs">Clap &amp; move · same every day</div></div></div>
+      <div class="sgr"><div class="sgt">9:00</div><div class="sgci hi"><div class="sgn ni">★ Sensory exploration</div><div class="sgs">Visual tracking · changes daily</div></div><div class="sgct ht"><div class="sgn nt2">★ Language + Social-emotional</div><div class="sgs">Active domain activities</div></div></div>
+      <div class="sgr"><div class="sgt">9:20</div><div class="sgci"><div class="sgn ni">Music</div><div class="sgs">Same song · humming ok</div></div><div class="sgct"><div class="sgn nt2">Letter R · raindrop vocab</div><div class="sgs">Language domain</div></div></div>
+      <div class="sgr"><div class="sgt">9:35</div><div class="sgci"><div class="sgn ni">Simple exposure</div><div class="sgs">B&amp;W card · hold still · no pressure</div></div><div class="sgct"><div class="sgn nt2">Emotion cards · turn-taking</div><div class="sgs">Social-emotional domain</div></div></div>
+      <div class="sgr"><div class="sgt">9:45</div><div class="sgci"><div class="sgn ni">Motor development</div><div class="sgs">Reach for toy · tummy time</div></div><div class="sgct"><div class="sgn nt2">Counting · circle shape</div><div class="sgs">Cognitive domain (light)</div></div></div>
+      <div class="sgr"><div class="sgt">10:00</div><div class="sgci"><div class="sgn ni">Goodbye · calm close</div><div class="sgs">"All done" · same every day</div></div><div class="sgct"><div class="sgn nt2">Goodbye Song — Until We Meet Again</div><div class="sgs">Wave together</div></div></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#085041;"><div style="width:9px;height:9px;background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:2px;"></div>Infants 0–12m</div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:#3C3489;"><div style="width:9px;height:9px;background:#EEEDFE;border:0.5px solid #AFA9EC;border-radius:2px;"></div>Toddlers 1–3y</div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-tertiary);">★ Main focus block</div>
+    </div>
+  </div>
+</div>
+
+<!-- CIRCLE TIME -->
+<div class="tab" id="tab-ct">
+  <div id="ct-i">
+    <div class="sbar" style="margin-bottom:10px;">
+      <span class="sbl">Focus</span>
+      <span class="chip ci" style="border:1px solid #1D9E75;">Sensory exploration</span>
+      <span class="chip" style="background:#FAEEDA;color:#633806;border:1px solid #BA7517;">Motor development</span>
+      <span style="margin-left:auto;font-size:11px;color:var(--color-text-tertiary);">Exposure model · 1 focus · 5 variations</span>
+    </div>
+    <div class="ds">
+      <div class="dsh" onclick="tog(this)"><div class="dsic" style="background:#E1F5EE;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="#085041" stroke-width="1.1" fill="none"/><circle cx="6.5" cy="6.5" r="1.8" fill="#085041"/></svg></div><span class="dsn">Sensory exploration · main focus</span><span class="chip ci" style="font-size:10px;margin-right:4px;">Changes daily</span><span class="chv open">▼</span></div>
+      <div class="dsb open">
+        <div class="dsc"><div class="dcl" style="color:#0F6E56;">Infant exposure</div><div class="dca"><div class="dd" style="background:#1D9E75;"></div>Track B&amp;W card left → right</div><div class="dca"><div class="dd" style="background:#1D9E75;"></div>Narrate movement softly</div><div class="dca"><div class="dd" style="background:#1D9E75;"></div>Pause when baby looks away</div></div>
+        <div class="dsc"><div class="dcl" style="color:#888;">How to do it</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Hold card 12" from face</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Move slowly — no rushing</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Smile throughout</div></div>
+      </div>
+    </div>
+    <div class="ds">
+      <div class="dsh" onclick="tog(this)"><div class="dsic" style="background:#FAEEDA;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 2L6.5 11M3 5.5L6.5 2L10 5.5" stroke="#BA7517" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="dsn">Motor development</span><span class="chip" style="background:#FAEEDA;color:#633806;font-size:10px;margin-right:4px;">Shared domain</span><span class="chv">▼</span></div>
+      <div class="dsb">
+        <div class="dsc"><div class="dcl" style="color:#854F0B;">Infant version</div><div class="dca"><div class="dd" style="background:#EF9F27;"></div>Reach toward card</div><div class="dca"><div class="dd" style="background:#EF9F27;"></div>Tummy time head lift</div></div>
+        <div class="dsc"><div class="dcl" style="color:#888;">Toddler version</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Jump over puddle lines</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Pour water in cup</div></div>
+      </div>
+    </div>
+    <div class="ds">
+      <div class="dsh" onclick="tog(this)"><div class="dsic" style="background:#FBEAF0;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3 8Q6.5 4 10 8" stroke="#D4537E" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="6.5" cy="9.5" r="1" fill="#D4537E"/></svg></div><span class="dsn">Music + goodbye</span><span class="chip cn" style="font-size:10px;margin-right:4px;">Same daily</span><span class="chv">▼</span></div>
+      <div class="dsb">
+        <div class="dsc"><div class="dcl" style="color:#993556;">Music</div><div class="dca"><div class="dd" style="background:#ED93B1;"></div>Hello Rain Drops · same every day</div><div class="dca"><div class="dd" style="background:#ED93B1;"></div>Eye contact throughout</div></div>
+        <div class="dsc"><div class="dcl" style="color:#888;">Goodbye</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Lower voice, slow movements</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>"All done" — same words daily</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="ct-t" style="display:none;">
+    <div class="sbar" style="margin-bottom:10px;">
+      <span class="sbl">Active domains</span>
+      <span class="chip ct" style="border:1px solid #7F77DD;">Language development</span>
+      <span class="chip ct" style="border:1px solid #7F77DD;">Social-emotional growth</span>
+      <span style="margin-left:auto;font-size:11px;color:var(--color-text-tertiary);">Practice model · 2 domains</span>
+    </div>
+    <div class="ds">
+      <div class="dsh" onclick="tog(this)"><div class="dsic" style="background:#EEEDFE;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4Q6.5 1.5 11 4L11 8.5Q6.5 11 2 8.5Z" stroke="#534AB7" stroke-width="1.1" fill="none"/></svg></div><span class="dsn">Language development</span><span class="chip ct" style="font-size:10px;margin-right:4px;">Active this week</span><span class="chv open">▼</span></div>
+      <div class="dsb open">
+        <div class="dsc"><div class="dcl" style="color:#534AB7;">Toddler activities</div><div class="dca"><div class="dd" style="background:#7F77DD;"></div>Letter R — say "Rain"</div><div class="dca"><div class="dd" style="background:#7F77DD;"></div>Name 3 raindrop pictures</div><div class="dca"><div class="dd" style="background:#7F77DD;"></div>"Find the blue raindrop"</div></div>
+        <div class="dsc"><div class="dcl" style="color:#888;">Infant overlap</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Hear rain sounds · locate source</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Caregiver voice — "rain"</div></div>
+      </div>
+    </div>
+    <div class="ds">
+      <div class="dsh" onclick="tog(this)"><div class="dsic" style="background:#FBEAF0;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 11C6.5 11 2 8 2 4.8C2 3.2 3.2 2 5 2C5.8 2 6.5 2.8 6.5 2.8C6.5 2.8 7.2 2 8 2C9.8 2 11 3.2 11 4.8C11 8 6.5 11 6.5 11Z" stroke="#D4537E" stroke-width="1.1" fill="none"/></svg></div><span class="dsn">Social-emotional growth</span><span class="chip ct" style="font-size:10px;margin-right:4px;">Active this week</span><span class="chv">▼</span></div>
+      <div class="dsb">
+        <div class="dsc"><div class="dcl" style="color:#534AB7;">Toddler activities</div><div class="dca"><div class="dd" style="background:#7F77DD;"></div>Emotion picture cards</div><div class="dca"><div class="dd" style="background:#7F77DD;"></div>Turn-taking with rain toy</div><div class="dca"><div class="dd" style="background:#7F77DD;"></div>Friend appreciation circle</div></div>
+        <div class="dsc"><div class="dcl" style="color:#888;">Infant overlap</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Face recognition · peek-a-boo</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Name recognition + smile</div></div>
+      </div>
+    </div>
+    <div class="ds">
+      <div class="dsh" onclick="tog(this)"><div class="dsic" style="background:#EEEDFE;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#534AB7" stroke-width="1.1" fill="none"/><line x1="5" y1="6" x2="8" y2="6" stroke="#534AB7" stroke-width="1"/><line x1="5" y1="8" x2="7" y2="8" stroke="#534AB7" stroke-width="1"/></svg></div><span class="dsn">Cognitive skills (light)</span><span class="chip cn" style="font-size:10px;margin-right:4px;">Supporting</span><span class="chv">▼</span></div>
+      <div class="dsb">
+        <div class="dsc"><div class="dcl" style="color:#534AB7;">Toddler activities</div><div class="dca"><div class="dd" style="background:#7F77DD;"></div>Count raindrops 1–5</div><div class="dca"><div class="dd" style="background:#7F77DD;"></div>Circle shape — trace &amp; draw</div></div>
+        <div class="dsc"><div class="dcl" style="color:#888;">Infant overlap</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Press button → sound</div><div class="dca"><div class="dd" style="background:#D3D1C7;"></div>Cause &amp; effect exploration</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<div class="tab" id="tab-act">
+  <div id="act-i">
+    <div class="dts" id="idts"></div>
+    <div id="iact"></div>
+  </div>
+  <div id="act-t" style="display:none;">
+    <div class="dts" id="tdts"></div>
+    <div id="tact"></div>
+  </div>
+</div>
+
+<!-- MATERIALS -->
+<div class="tab" id="tab-mat">
+  <div class="sec">Daily fundamentals · universal (both ages)</div>
+  <div class="pg">
+    <div class="pc"><div class="pic" style="background:#FBEAF0;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="1.5" width="10" height="10" rx="1.5" stroke="#D4537E" stroke-width="1.1" fill="none"/><line x1="4" y1="4.5" x2="9" y2="4.5" stroke="#D4537E" stroke-width="1"/><line x1="4" y1="6.5" x2="9" y2="6.5" stroke="#D4537E" stroke-width="1"/><line x1="4" y1="8.5" x2="7" y2="8.5" stroke="#D4537E" stroke-width="1"/></svg></div><div class="pn">Days of week</div><div class="ps">Universal poster</div><button class="pb">Download</button></div>
+    <div class="pc"><div class="pic" style="background:#E6F1FB;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="2.5" width="10" height="9" rx="1.5" stroke="#378ADD" stroke-width="1.1" fill="none"/><line x1="4.5" y1="1" x2="4.5" y2="4" stroke="#378ADD" stroke-width="1.1" stroke-linecap="round"/><line x1="8.5" y1="1" x2="8.5" y2="4" stroke="#378ADD" stroke-width="1.1" stroke-linecap="round"/></svg></div><div class="pn">Months of year</div><div class="ps">Universal poster</div><button class="pb">Download</button></div>
+    <div class="pc"><div class="pic" style="background:#E1F5EE;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5C4.5 1.5 2.5 3.5 2.5 6C2.5 8.5 6.5 12 6.5 12S10.5 8.5 10.5 6C10.5 3.5 8.5 1.5 6.5 1.5Z" stroke="#1D9E75" stroke-width="1.1" fill="none"/></svg></div><div class="pn">Types of weather</div><div class="ps">Universal poster</div><button class="pb">Download</button></div>
+  </div>
+  <div class="sec mt" style="color:#0F6E56;">Infant materials · developmental focus</div>
+  <div class="pg">
+    <div class="pc pi"><div class="pic" style="background:#9FE1CB;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="1.5" width="10" height="10" rx="2" fill="#2C2C2A"/><rect x="2.5" y="2.5" width="4" height="8" fill="#F1EFE8"/><rect x="7.5" y="2.5" width="3" height="4" fill="#2C2C2A"/></svg></div><div class="pn">Tracking card</div><div class="ps">B&amp;W visual</div><button class="pb pbi">Download</button></div>
+    <div class="pc pi"><div class="pic" style="background:#E1F5EE;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="#1D9E75" stroke-width="1.1" fill="none"/><line x1="6.5" y1="4" x2="6.5" y2="6.5" stroke="#1D9E75" stroke-width="1.1" stroke-linecap="round"/><circle cx="6.5" cy="8.5" r=".8" fill="#1D9E75"/></svg></div><div class="pn">5-day plan</div><div class="ps">Day variations</div><button class="pb pbi">Download</button></div>
+    <div class="pc pi"><div class="pic" style="background:#E1F5EE;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="4.5" r="2.5" stroke="#085041" stroke-width="1.1" fill="none"/><path d="M2.5 11.5c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="#085041" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg></div><div class="pn">Caregiver guide</div><div class="ps">How-to card</div><button class="pb pbi">Download</button></div>
+    <div class="pc pi"><div class="pic" style="background:#FBEAF0;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M3.5 8.5L3.5 4.5L6.5 6.5L9.5 4.5L9.5 8.5" stroke="#D4537E" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pn">Song card</div><div class="ps">Lyrics + motions</div><button class="pb pbi">Download</button></div>
+  </div>
+  <div class="sec mt" style="color:#534AB7;">Toddler materials · theme focus</div>
+  <div class="pg">
+    <div class="pc pt"><div class="pic" style="background:#FAEEDA;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="2" y="1" width="9" height="11" rx="1.5" fill="#EF9F27"/><text x="6.5" y="9" text-anchor="middle" font-size="7" font-weight="700" fill="#412402" font-family="sans-serif">R</text></svg></div><div class="pn">Letter Rr</div><div class="ps">Letter of week</div><button class="pb pbt">Download</button></div>
+    <div class="pc pt"><div class="pic" style="background:#EEEDFE;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1.5" y="1.5" width="10" height="10" rx="2" fill="#AFA9EC"/><text x="6.5" y="9" text-anchor="middle" font-size="6" font-weight="700" fill="#26215C" font-family="sans-serif">1–5</text></svg></div><div class="pn">Count to 5</div><div class="ps">Counting practice</div><button class="pb pbt">Download</button></div>
+    <div class="pc pt"><div class="pic" style="background:#FAEEDA;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="4" stroke="#BA7517" stroke-width="1.4" fill="none"/></svg></div><div class="pn">Circle shape</div><div class="ps">Shape of week</div><button class="pb pbt">Download</button></div>
+    <div class="pc pt"><div class="pic" style="background:#E6F1FB;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="2" y="2" width="9" height="9" rx="2" fill="#85B7EB"/></svg></div><div class="pn">Soft Blue</div><div class="ps">Color of week</div><button class="pb pbt">Download</button></div>
+  </div>
+  <div class="sec mt">Songs</div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;">
+    <div class="card" style="border-color:#9FE1CB;"><div style="display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:11px;font-weight:500;color:#085041;">Greeting song</div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-top:1px;">Hello Rain Drops</div></div><div style="background:#E1F5EE;border-radius:20px;padding:3px 10px;font-size:11px;color:#085041;font-weight:500;">▶ 2:12</div></div></div>
+    <div class="card" style="border-color:#D3D1C7;"><div style="display:flex;align-items:center;justify-content:space-between;"><div><div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);">Goodbye song</div><div style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-top:1px;">Until We Meet Again</div></div><div style="background:var(--color-background-secondary);border-radius:20px;padding:3px 10px;font-size:11px;color:var(--color-text-secondary);font-weight:500;">▶ 1:52</div></div></div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="tab" id="tab-nl">
+  <div class="nlc" style="border:0.5px solid #9FE1CB;background:#f4fbf8;">
+    <span class="nlt" style="background:#E1F5EE;color:#085041;">Infant families</span>
+    <div class="nlh">This week's developmental focus: sensory exploration</div>
+    <div class="nlb">This week we're helping your baby build <strong>visual tracking</strong> — the ability to follow a moving object with their eyes. We do this gently, through the same simple activity repeated each day with small variations. There's no pressure to perform — just calm, repeated exposure.<br><br>Why repetition? At this age, the brain builds neural pathways through experience, not instruction. Doing the same thing in slightly different ways is exactly how your baby learns best.</div>
+    <div class="nltip" style="background:#E1F5EE;color:#085041;"><strong>Try at home:</strong> slowly move a bright toy left and right in front of your baby. Pause when they track it. Smile and narrate: "You found it!"</div>
+  </div>
+  <div class="nlc" style="border:0.5px solid #AFA9EC;background:#f5f4fe;">
+    <span class="nlt" style="background:#EEEDFE;color:#3C3489;">Toddler families</span>
+    <div class="nlh">This week: language development + social-emotional growth</div>
+    <div class="nlb">Using our <strong>Gentle Rain</strong> theme, we practised the letter <strong>R</strong>, built vocabulary around rain, and worked on social skills like turn-taking and naming emotions.<br><br>Your child is at a wonderful stage where language is growing fast. Every new word builds confidence. This week they learned: rain, raindrop, blue, circle, and the R sound.</div>
+    <div class="nltip" style="background:#EEEDFE;color:#3C3489;"><strong>Try at home:</strong> ask "what sound does R make?" and look for things that start with R outside. Notice puddles together and name what you see.</div>
+  </div>
+  <div class="nlc" style="border:0.5px solid #D3D1C7;background:var(--color-background-secondary);">
+    <span class="nlt" style="background:#F1EFE8;color:#5F5E5A;">All families · shared theme</span>
+    <div class="nlh">Gentle Rain — exploring water this week</div>
+    <div class="nlb">Both groups experienced the same Gentle Rain theme at their own developmental level. Rain is a rich sensory and language experience — the sound, the sight, the feel of water.</div>
+    <div class="nltip" style="background:#F1EFE8;color:#5F5E5A;"><strong>Try at home:</strong> point out puddles, raindrops on windows, or the sound of running water. The world outside is the best classroom.</div>
+  </div>
+</div>
+
+<!-- DOCUMENTATION -->
+<div class="tab" id="tab-doc">
+  <div id="doc-i">
+    <div class="docmeta">
+      <div class="dmi"><div class="dmil">Developmental focus</div><div class="dmiv" style="color:#085041;">Sensory exploration</div></div>
+      <div class="dmi"><div class="dmil">Focus name</div><div class="dmiv" style="color:#085041;">Visual tracking · Day <span id="doc-day-i">1</span></div></div>
+    </div>
+    <div class="df">
+      <div class="dfs"><div class="dfsl" style="color:#0F6E56;">Greeting</div><div class="dfst">Eye contact made?</div><div class="dchs"><span class="dch si" onclick="togChip(this,'si')">Yes</span><span class="dch" onclick="togChip(this,'si')">No</span></div><div class="dfst" style="margin-top:8px;">Baby's mood on arrival</div><div class="dchs"><span class="dch si" onclick="togChip(this,'si')">Calm</span><span class="dch" onclick="togChip(this,'si')">Fussy</span><span class="dch" onclick="togChip(this,'si')">Sleepy</span><span class="dch" onclick="togChip(this,'si')">Alert</span></div></div>
+      <div class="dfs msi"><div class="dfsl" style="color:#0F6E56;">Sensory interaction · main focus</div><div class="dfst">Response observed</div><div class="dfsh">Select all that apply</div><div class="dchs"><span class="dch si" onclick="togChipM(this,'si')">Tracked with eyes</span><span class="dch" onclick="togChipM(this,'si')">Turned head</span><span class="dch" onclick="togChipM(this,'si')">Reached toward</span><span class="dch" onclick="togChipM(this,'si')">No clear response</span><span class="dch" onclick="togChipM(this,'si')">Looked away</span></div><div class="dfst" style="margin-top:8px;">Duration engaged</div><div class="dchs"><span class="dch" onclick="togChip(this,'si')">&lt;30s</span><span class="dch si" onclick="togChip(this,'si')">30s–1min</span><span class="dch" onclick="togChip(this,'si')">1–2min</span><span class="dch" onclick="togChip(this,'si')">2min+</span></div><div class="dfst" style="margin-top:8px;">Caregiver notes</div><textarea rows="2" placeholder="What did you notice? (optional)"></textarea></div>
+      <div class="dfs"><div class="dfsl" style="color:#0F6E56;">Music</div><div class="dfst">Reacted to song?</div><div class="dchs"><span class="dch si" onclick="togChip(this,'si')">Yes</span><span class="dch" onclick="togChip(this,'si')">No</span></div><div class="dfst" style="margin-top:7px;">Reaction type</div><div class="dchs"><span class="dch si" onclick="togChipM(this,'si')">Stilled</span><span class="dch" onclick="togChipM(this,'si')">Smiled</span><span class="dch" onclick="togChipM(this,'si')">Vocalized</span><span class="dch" onclick="togChipM(this,'si')">Moved body</span></div></div>
+      <div class="dfs"><div class="dfsl" style="color:#0F6E56;">Simple exposure</div><div class="dfst">Looked at material?</div><div class="dchs"><span class="dch si" onclick="togChip(this,'si')">Yes</span><span class="dch" onclick="togChip(this,'si')">No</span></div></div>
+      <div class="dfs"><div class="dfsl" style="color:#0F6E56;">Goodbye</div><div class="dfst">Session ended calmly?</div><div class="dchs"><span class="dch si" onclick="togChip(this,'si')">Yes</span><span class="dch" onclick="togChip(this,'si')">No</span></div><div class="dfst" style="margin-top:8px;">Overall session rating</div><div class="stars" id="istars"><span class="star on" onclick="setStars(this,1,'i')">★</span><span class="star on" onclick="setStars(this,2,'i')">★</span><span class="star on" onclick="setStars(this,3,'i')">★</span><span class="star on" onclick="setStars(this,4,'i')">★</span><span class="star" onclick="setStars(this,5,'i')">★</span></div></div>
+    </div>
+    <button class="save-btn si" onclick="saved('i')">Save observation</button>
+  </div>
+  <div id="doc-t" style="display:none;">
+    <div class="docmeta">
+      <div class="dmi"><div class="dmil">Active domains</div><div class="dmiv" style="color:#3C3489;">Language · Social-emotional</div></div>
+      <div class="dmi"><div class="dmil">Week · Day</div><div class="dmiv" style="color:#3C3489;">Week 1 · Day <span id="doc-day-t">1</span></div></div>
+    </div>
+    <div class="df">
+      <div class="dfs"><div class="dfsl" style="color:#534AB7;">Language development</div><div class="dfst">Engaged with letter R?</div><div class="dchs"><span class="dch st" onclick="togChip(this,'st')">Yes</span><span class="dch" onclick="togChip(this,'st')">No</span></div><div class="dfst" style="margin-top:8px;">Vocabulary attempt</div><div class="dchs"><span class="dch st" onclick="togChipM(this,'st')">Named "rain"</span><span class="dch" onclick="togChipM(this,'st')">Repeated sounds</span><span class="dch" onclick="togChipM(this,'st')">No verbal response</span><span class="dch" onclick="togChipM(this,'st')">Followed instruction</span></div><div class="dfst" style="margin-top:8px;">Notes</div><textarea rows="2" placeholder="Language observations..."></textarea></div>
+      <div class="dfs mst"><div class="dfsl" style="color:#534AB7;">Social-emotional growth · main</div><div class="dfst">Interaction observed</div><div class="dfsh">Select all that apply</div><div class="dchs"><span class="dch st" onclick="togChipM(this,'st')">Took turns</span><span class="dch" onclick="togChipM(this,'st')">Parallel play</span><span class="dch" onclick="togChipM(this,'st')">Named emotion</span><span class="dch" onclick="togChipM(this,'st')">Conflict → resolved</span><span class="dch" onclick="togChipM(this,'st')">Initiated play</span></div><div class="dfst" style="margin-top:8px;">Emotional regulation</div><div class="dchs"><span class="dch st" onclick="togChip(this,'st')">Regulated well</span><span class="dch" onclick="togChip(this,'st')">Needed support</span><span class="dch" onclick="togChip(this,'st')">Dysregulated</span></div></div>
+      <div class="dfs"><div class="dfsl" style="color:#534AB7;">Cognitive skills (supporting)</div><div class="dfst">Engaged with counting / shapes?</div><div class="dchs"><span class="dch st" onclick="togChip(this,'st')">Yes</span><span class="dch" onclick="togChip(this,'st')">No</span></div><div class="dfst" style="margin-top:7px;">Notes</div><textarea rows="2" placeholder="Cognitive observations..."></textarea></div>
+      <div class="dfs"><div class="dfsl" style="color:#534AB7;">Overall session</div><div class="dfst">Session rating</div><div class="stars" id="tstars"><span class="star on" onclick="setStars(this,1,'t')">★</span><span class="star on" onclick="setStars(this,2,'t')">★</span><span class="star on" onclick="setStars(this,3,'t')">★</span><span class="star on" onclick="setStars(this,4,'t')">★</span><span class="star" onclick="setStars(this,5,'t')">★</span></div><div class="dfst" style="margin-top:8px;">General notes</div><textarea rows="2" placeholder="Anything else to note about today's session..."></textarea></div>
+    </div>
+    <button class="save-btn st" onclick="saved('t')">Save observation</button>
+  </div>
+</div>
+</div>
+
+<script>
+let age='i';
+
+const iDays=[
+  {lbl:'Sensory exploration',title:'Track B&W card — left to right',desc:'Hold card 12" from baby\'s face. Slide slowly left → right. Pause if baby looks away.',main:true},
+  {lbl:'Sensory exploration',title:'Track card — up and down',desc:'Same card, new direction. Move slowly upward then back down. Narrate: "Up… and down…"',main:true},
+  {lbl:'Sensory exploration',title:'Track caregiver\'s face',desc:'Replace card with your face. Move side to side. Smile and make gentle sounds.',main:true},
+  {lbl:'Sensory exploration',title:'Track high-contrast toy',desc:'Black & white toy. Move in a gentle arc. Let baby reach if they try.',main:true},
+  {lbl:'Sensory exploration',title:'Tracking + voice',desc:'Move card and call baby\'s name together. Watch for head turning toward both sound and object.',main:true},
+];
+const tDays=[
+  [{lbl:'Language development',title:'Letter R — "Rain"',desc:'Show letter card. Say sound together. Trace with finger. Find R in the room.',main:true},{lbl:'Social-emotional',title:'Greeting circle',desc:'Each child says a friend\'s name. Clap and cheer together.',main:false}],
+  [{lbl:'Language development',title:'Raindrop naming',desc:'Show 5 raindrop pictures. Name each. "Find the big raindrop."',main:true},{lbl:'Social-emotional',title:'Emotion cards',desc:'Show happy/sad/surprised faces. "When do you feel like this?"',main:false}],
+  [{lbl:'Language development',title:'"Find the blue raindrop"',desc:'Two-step instruction: colour + object. Builds direction-following.',main:true},{lbl:'Social-emotional',title:'Turn-taking with rain shaker',desc:'"Your turn / my turn." Practice sharing and waiting.',main:false}],
+  [{lbl:'Language development',title:'Rain story time',desc:'Simple picture book. Point and name. "What\'s this?"',main:true},{lbl:'Social-emotional',title:'Mirror play',desc:'Make faces in mirror together. Name each expression.',main:false}],
+  [{lbl:'Language development',title:'Rain vocabulary review',desc:'How many rain words do we know? Build a word list together.',main:true},{lbl:'Social-emotional',title:'Friendship circle',desc:'Say one nice thing about a friend. Builds social awareness.',main:false}],
+];
+
+function iActHTML(d){
+  return`<div class="ac ${d.main?'mi':''}"><div class="acin"><div class="acv" style="background:${d.main?'#f4fbf8':'var(--color-background-secondary)'}"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="10" fill="${d.main?'#9FE1CB':'#E1F5EE'}"/><circle cx="26" cy="26" r="10" fill="${d.main?'#1D9E75':'#9FE1CB'}"/><circle cx="26" cy="26" r="5" fill="${d.main?'#E1F5EE':'#1D9E75'}"/></svg></div><div class="acb ${d.main?'mbi':''}"><div class="acl" style="color:#0F6E56;">${d.lbl}</div><div class="act2">${d.title}</div><div class="acd">${d.desc}</div><span class="atg" style="background:#E1F5EE;color:#085041;">Exposure &amp; experience</span></div></div></div>`;
+}
+function tActHTML(arr){
+  return arr.map(d=>`<div class="ac ${d.main?'mt3':''}"><div class="acin"><div class="acv" style="background:${d.main?'#f5f4fe':'var(--color-background-secondary)'}"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="10" fill="${d.main?'#AFA9EC':'#EEEDFE'}"/><rect x="16" y="16" width="20" height="20" rx="4" fill="${d.main?'#7F77DD':'#AFA9EC'}"/><rect x="20" y="20" width="12" height="12" rx="2" fill="${d.main?'#EEEDFE':'#7F77DD'}"/></svg></div><div class="acb ${d.main?'mbt':''}"><div class="acl" style="color:#534AB7;">${d.lbl}</div><div class="act2">${d.title}</div><div class="acd">${d.desc}</div><span class="atg" style="background:#EEEDFE;color:#3C3489;">Learning &amp; practice</span></div></div></div>`).join('');
+}
+
+function buildDayTabs(){
+  ['i','t'].forEach(a=>{
+    const el=document.getElementById(a==='i'?'idts':'tdts');
+    el.innerHTML=[1,2,3,4,5].map((d,i)=>`<div class="dt ${i===0?(a==='i'?'ai':'at2'):''}" onclick="setDay(${i},this,'${a}')">Day ${d}</div>`).join('');
+  });
+  renderActs(0,'i'); renderActs(0,'t');
+}
+
+function setDay(i,el,a){
+  const cls=a==='i'?'ai':'at2';
+  el.closest('.dts').querySelectorAll('.dt').forEach(t=>t.className='dt');
+  el.className='dt '+cls;
+  renderActs(i,a);
+  document.getElementById(`doc-day-${a}`).textContent=i+1;
+}
+function renderActs(i,a){
+  if(a==='i') document.getElementById('iact').innerHTML=iActHTML(iDays[i]);
+  else document.getElementById('tact').innerHTML=tActHTML(tDays[i]);
+}
+
+function setAge(a){
+  age=a;
+  document.getElementById('togi').className='at'+(a==='i'?' ion':'');
+  document.getElementById('togt').className='at'+(a==='t'?' ton':'');
+  ['i','t'].forEach(s=>{
+    ['act-','ct-','doc-'].forEach(p=>{const el=document.getElementById(p+s);if(el)el.style.display=a===s?'block':'none';});
+  });
+}
+
+function setTab(id,el){
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+function tog(head){
+  const b=head.nextElementSibling,c=head.querySelector('.chv');
+  const o=b.classList.contains('open');
+  b.classList.toggle('open',!o); c.classList.toggle('open',!o);
+}
+
+function togChip(el,cls){
+  const group=el.closest('.dchs');
+  group.querySelectorAll('.dch').forEach(c=>c.className='dch');
+  el.className='dch '+cls;
+}
+function togChipM(el,cls){
+  el.classList.toggle(cls);
+  if(!el.classList.contains(cls)) el.className='dch';
+}
+
+function setStars(el,n,a){
+  const stars=document.getElementById(a+'stars').querySelectorAll('.star');
+  stars.forEach((s,i)=>s.className='star'+(i<n?' on':''));
+}
+
+function saved(a){
+  const btn=document.querySelector(`.save-btn.s${a}`);
+  btn.textContent='✓ Saved';
+  setTimeout(()=>btn.textContent=a==='i'?'Save observation':'Save observation',1800);
+}
+
+buildDayTabs();
+</script>
